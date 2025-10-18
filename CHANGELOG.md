@@ -5,6 +5,10 @@ This project follows [Semantic Versioning](https://semver.org/) and the [Keep a 
 
 ---
 
+## [1.1.4] – 2025-10-18
+- Enhance slider unit test coverage
+---
+
 ## [1.1.3] – 2025-10-17
 - Partially Disabled and Specific Range Blocked Slider – Horizontal and Vertical Representations (Storybook)
 ---

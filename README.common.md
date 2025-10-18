@@ -1,5 +1,5 @@
 <!-- @SCOPE:start -->
-# 🎛️ @3nvs/polyfront-slider (v1.1.3)
+# 🎛️ @3nvs/polyfront-slider (v1.1.4)
 
 [![npm (scoped)](https://img.shields.io/npm/v/%403nvs%2Fpolyfront-slider)](https://www.npmjs.com/package/@3nvs/polyfront-slider)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](../../LICENSE)
@@ -10,7 +10,7 @@
 <!-- @SCOPE:end -->
 
 <!-- @UNSCOPE:start -->
-# 🎛️ polyfront-slider (v1.1.3)
+# 🎛️ polyfront-slider (v1.1.4)
 
 [![npm version](https://img.shields.io/npm/v/polyfront-slider)](https://www.npmjs.com/package/polyfront-slider)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](../../LICENSE)
