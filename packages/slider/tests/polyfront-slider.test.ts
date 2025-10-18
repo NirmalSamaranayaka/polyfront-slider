@@ -1,5 +1,10 @@
-import { describe, it, expect, beforeAll } from 'vitest';
-import { definePolyfrontSlider } from '../src';
+import { describe, it, expect, beforeAll, vi } from 'vitest';
+import { definePolyfrontSlider,  createSlider,
+  createRangeSlider,
+  createVolumeControl,
+  createPriceSlider,
+  createDiscreteSlider,
+  createSliderWithProps } from '../src/polyfront-slider';
 
 beforeAll(() => {
   definePolyfrontSlider(); // once per suite
@@ -62,5 +67,55 @@ describe('PolyfrontSlider – core configuration & value math', () => {
     el.setConfig({ min: 0, max: 100, step: 10, mode: 'single' });
     el.setValue(150);
     expect(el.getValue()).toBe(100);
+  });
+
+    it('createSlider returns an element with default cfg', () => {
+    const s = createSlider();
+    expect(s).toBeInstanceOf(HTMLElement);
+    expect((s as any).cfg).toBeDefined();
+    expect((s as any).cfg.mode).toBe('single');
+  });
+
+  it('createRangeSlider sets range mode and step', () => {
+    const s = createRangeSlider(0, 50, 5);
+    expect((s as any).cfg.mode).toBe('range');
+    expect((s as any).min).toBe(0);
+    expect((s as any).max).toBe(50);
+    expect((s as any).step).toBe(5);
+  });
+
+  it('createVolumeControl produces vertical slider with sensible defaults', () => {
+    const s = createVolumeControl(100);
+    expect((s as any).cfg.orientation).toBe('vertical');
+    expect((s as any).max).toBe(100);
+  });
+
+  it('createPriceSlider stores provided values', () => {
+    const vals = [10, 20, 50];
+    const s = createPriceSlider(vals);
+    expect((s as any).values).toEqual(vals);
+    // price slider helper should typically be range mode
+    expect((s as any).cfg.mode).toBeDefined();
+  });
+
+  it('createDiscreteSlider exposes discrete values and mode', () => {
+    const vals = ['XS', 'S', 'M', 'L'];
+    const s = createDiscreteSlider(vals, 'single');
+    expect((s as any).values).toEqual(vals);
+    expect((s as any).cfg.mode).toBe('single');
+  });
+
+  it('createSliderWithProps wires callbacks and attributes', () => {
+    const onInput = vi.fn();
+    const onChange = vi.fn();
+    const s = createSliderWithProps({ min: 0, max: 5, onInput, onChange, id: 'test-slider', className: 'c' } as any);
+    // attributes
+    expect(s.id).toBe('test-slider');
+    expect(s.className).toContain('c');
+    // events
+    s.dispatchEvent(new CustomEvent('polyfront-slider-input', { detail: { value: 1 }, bubbles: true }));
+    s.dispatchEvent(new CustomEvent('polyfront-slider-change', { detail: { value: 2 }, bubbles: true }));
+    expect(onInput).toHaveBeenCalledWith(1);
+    expect(onChange).toHaveBeenCalledWith(2);
   });
 });
