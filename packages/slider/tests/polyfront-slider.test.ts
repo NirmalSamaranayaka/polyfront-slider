@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeAll, vi } from 'vitest';
-import { definePolyfrontSlider,  createSlider,
+import { definePolyfrontSlider, createSlider,
   createRangeSlider,
   createVolumeControl,
   createPriceSlider,
